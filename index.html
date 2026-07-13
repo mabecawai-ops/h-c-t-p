@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FO4 × CLB Ninh Bình United - Học Tập</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,sans-serif;}
+        :root{--xanh:#0f5132;--vang:#ffc107;--do:#dc3545;--tim:#9333ea;--xanh-sam:#072c1e;--dong:#cd7f32;--bac:#c0c0c0;--cam:#ff6b00;}
+        body{background:linear-gradient(180deg,var(--xanh-sam) 0%,var(--xanh) 50%,var(--xanh-sam) 100%);min-height:100vh;color:white;padding:12px;overflow-x:hidden;}
+
+        /* ==================== INTRO + THANH TẢI TÀI NGUYÊN MỚI ==================== */
+        #introGame{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;}
+        .logo-ea{font-size:52px;font-weight:900;color:#fff;animation:zoomIn 1.2s ease-out;margin-bottom:20px;}
+        @keyframes zoomIn{0%{transform:scale(2);opacity:0;}100%{transform:scale(1);opacity:1;}}
+        .slogan{font-size:18px;color:var(--vang);letter-spacing:2px;margin-bottom:50px;opacity:0;animation:fadeIn 1s 1.5s forwards;}
+        @keyframes fadeIn{to{opacity:1;}}
+        /* THANH TẢI CHUẨN FO4 */
+        .khoang-tai{width:100%;max-width:450px;}
+        .thong-tin-tai{display:flex;justify-content:space-between;font-size:13px;color:#aaa;margin-bottom:8px;}
+        .thanh-tai{width:100%;height:14px;background:#222;border-radius:7px;overflow:hidden;border:1px solid #444;}
+        .do-tai{height:100%;width:0%;background:linear-gradient(90deg,#ffc107,#ffda6a);border-radius:7px;transition:width 0.1s ease;box-shadow:0 0 10px rgba(255,193,7,0.4);}
+        .man-chuyen{position:absolute;inset:0;background:#fff;animation:chuyenMan 0.8s 5.5s forwards;}
+        @keyframes chuyenMan{to{opacity:0;visibility:hidden;}}
+
+        /* ==================== HIỆU ỨNG MỞ THẺ FO4 + ICON THẺ ==================== */
+        #manMoThe{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9990;display:none;flex-direction:column;align-items:center;justify-content:center;}
+        .hop-mo{font-size:100px;animation:xoayHop 1.5s ease-in-out;filter:drop-shadow(0 0 40px var(--vang));}
+        @keyframes xoayHop{0%{transform:rotateY(0) scale(0.5);}50%{transform:rotateY(180deg) scale(1.2);}100%{transform:rotateY(360deg) scale(1);}}
+        .tia-sang{position:absolute;width:100%;height:100%;background:radial-gradient(circle, rgba(255,193,7,0.4) 0%, transparent 60%);animation:quaySang 2s forwards;opacity:0;}
+        @keyframes quaySang{0%{opacity:0;transform:scale(0.5);}50%{opacity:1;transform:scale(1.5);}100%{opacity:0;transform:scale(2);}}
+        .kq-the{margin-top:30px;transform:translateY(100px) rotateY(180deg) scale(0);opacity:0;transition:all 0.8s 0.5s ease-out;}
+        .hien-the-xong{transform:translateY(0) rotateY(0) scale(1);opacity:1;}
+        .ten-dac-biet{font-size:28px;font-weight:900;color:var(--vang);margin-top:20px;animation:noiBat 1s 1.2s both;text-shadow:0 0 20px var(--vang);}
+        @keyframes noiBat{from{opacity:0;transform:scaleX(0);}to{opacity:1;transform:scaleX(1);}}
+        .nut-nhan{margin-top:25px;opacity:0;animation:hienNut 1s 1.8s forwards;}
+        @keyframes hienNut{to{opacity:1;}}
+        .the-ct{border-radius:14px;padding:18px;text-align:center;border:3px solid;min-width:250px;}
+        .the-dong{border-color:var(--dong);background:rgba(205,127,50,0.15);}
+        .the-bac{border-color:var(--bac);background:rgba(192,192,192,0.15);}
+        .the-vang{border-color:var(--vang);background:rgba(255,215,0,0.15);}
+        .the-cam{border-color:var(--cam);background:rgba(255,107,0,0.15);box-shadow:0 0 30px rgba(255,107,0,0.5);}
+        .the-icon{border-color:var(--tim);background:rgba(147,51,234,0.15);box-shadow:0 0 30px rgba(147,51,234,0.5);}
+        .icon-loai-the{font-size:32px;margin-bottom:8px;}
+        .ovr-lon{font-size:36px;font-weight:700;color:var(--vang);}
+        .ten-ct-lon{font-size:18px;font-weight:700;margin:8px 0;}
+
+        /* ==================== GIAO DIỆN CHUNG ==================== */
+        .san-nen{position:fixed;inset:0;background:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?fit=crop&w=1000&q=80') center/cover no-repeat;opacity:0.12;z-index:-1;}
+        .menu{position:sticky;top:0;display:flex;background:rgba(0,0,0,0.85);border-radius:12px;padding:6px;margin-bottom:15px;backdrop-filter:blur(10px);z-index:99;}
+        .menu-item{flex:1;text-align:center;padding:10px 4px;font-size:11px;font-weight:600;border-radius:8px;cursor:pointer;transition:0.2s;}
+        .menu-item.active{background:var(--vang);color:#000;box-shadow:0 2px 10px rgba(255,193,7,0.5);}
+        .khoang{background:rgba(255,255,255,0.07);border-radius:14px;padding:16px;margin-bottom:15px;border:1px solid rgba(255,255,255,0.1);}
+        .tieu-de{color:var(--vang);font-size:18px;font-weight:700;text-align:center;margin-bottom:12px;}
+        .tieu-de-nho{font-size:15px;color:var(--vang);margin:10px 0 6px 0;}
+        .dong{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.1);}
+        .dong-cuoi{border:none;}
+        .gia{color:var(--vang);font-weight:700;}
+        .bar{width:100%;height:18px;background:rgba(0,0,0,0.5);border-radius:9px;overflow:hidden;margin:10px 0;}
+        .bar-fill{height:100%;background:linear-gradient(90deg,var(--vang),#ffda6a);width:0%;transition:0.5s;}
+        .btn{border:none;border-radius:10px;padding:10px 12px;font-weight:700;font-size:12px;cursor:pointer;transition:0.15s;}
+        .btn-vang{background:var(--vang);color:#000;box-shadow:0 3px 0 #997404;}
+        .btn-xanh{background:#198754;color:#fff;box-shadow:0 3px 0 #0f5132;}
+        .btn-do{background:var(--do);color:#fff;box-shadow:0 3px 0 #a52a38;}
+        .btn-tim{background:var(--tim);color:#fff;box-shadow:0 3px 0 #6b21a8;}
+        .btn:disabled{opacity:0.4;box-shadow:none;transform:none;}
+        .ten-goi{display:flex;align-items:center;gap:8px;}
+        .icon-goi{font-size:20px;}
+        .trang{display:none;}
+        .trang.hien{display:block;}
+
+        /* ==================== NHIỆM VỤ ĐA MÔN + TUẦN ==================== */
+        .nhom-nhiemvu{margin:12px 0;padding:10px;background:rgba(0,0,0,0.2);border-radius:10px;}
+        .chu-thich{font-size:11px;opacity:0.6;margin-top:5px;}
+
+        /* ==================== ĐỘI HÌNH 4-3-3 CHUẨN FO4 ==================== */
+        .so-do-san{width:100%;aspect-ratio:2/3;background:linear-gradient(to bottom,#1a5c3a 0%,#207a4e 100%);border-radius:12px;border:3px solid rgba(255,255,255,0.3);position:relative;overflow:hidden;margin:10px 0;}
+        .ke-doc,.ke-ngang{position:absolute;background:rgba(255,255,255,0.4);}
+        .ke-doc{left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);}
+        .ke-ngang{top:50%;left:0;right:0;height:2px;transform:translateY(-50%);}
+        .vong-trung-tam{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1/2;border:2px solid rgba(255,255,255,0.4);border-radius:50%;transform:translate(-50%,-50%);}
+        .vi-tri-ct{position:absolute;width:18%;aspect-ratio:1/1;transform:translate(-50%,-50%);cursor:pointer;transition:0.2s;}
+        .vi-tri-ct:hover{transform:translate(-50%,-50%) scale(1.1);z-index:10;}
+        .the-tren-san{width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;border:2px solid #fff;background:rgba(0,0,0,0.7);}
+        .so-ovr-nho{font-size:16px;color:var(--vang);}
+        .ten-nho{font-size:9px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:95%;text-align:center;}
+        .vt-tm{left:50%;top:12%;}.vt-hv1{left:22%;top:28%;}.vt-hv2{left:38%;top:28%;}.vt-hv3{left:62%;top:28%;}.vt-hv4{left:78%;top:28%;}
+        .vt-tv1{left:30%;top:50%;}.vt-tv2{left:50%;top:45%;}.vt-tv3{left:70%;top:50%;}
+        .vt-td1{left:35%;top:75%;}.vt-td2{left:65%;top:75%;}.vt-td3{left:90%;top:75%;}
+        .trong{border:2px dashed rgba(255,255,255,0.5);background:rgba(0,0,0,0.3);}
+        .trong::after{content:'+';font-size:24px;color:#fff;}
+
+        /* ==================== POPUP CHI TIẾT CẦU THỦ ==================== */
+        .popup{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:995;display:none;align-items:center;justify-content:center;padding:15px;}
+        .khung-popup{width:100%;max-width:360px;background:#111;border-radius:16px;padding:20px;border:2px solid var(--vang);}
+        .tt-phu{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:15px 0;}
+        .dong-tt{display:flex;flex-direction:column;}
+        .nho{font-size:11px;opacity:0.6;}
+        .lon{font-size:14px;font-weight:600;}
+        .chi-so{margin-top:15px;}
+        .bar-cs{width:100%;height:10px;background:#333;border-radius:5px;overflow:hidden;margin:4px 0;}
+        .do-cs{height:100%;background:linear-gradient(90deg,#ff4444,#ff8800,#44ff44);width:0%;transition:0.3s;}
+    </style>
+</head>
+<body>
+
+<!-- INTRO + THANH TẢI TÀI NGUYÊN -->
+<div id="introGame">
+    <div class="logo-ea">EA SPORTS™</div>
+    <div class="slogan">FIFA ONLINE 4 × CLB NINH BÌNH UNITED</div>
+    <div class="khoang-tai">
+        <div class="thong-tin-tai">
+            <span id="trang-thai-tai">Đang tải tài nguyên...</span>
+            <span id="phan-tram-tai">0%</span>
+        </div>
+        <div class="thanh-tai"><div class="do-tai" id="thanh-tai"></div></div>
+        <div class="thong-tin-tai" style="margin-top:5px;">
+            <span id="dung-luong-hien">0 MB</span>
+            <span>/ 18.6 MB</span>
+        </div>
+    </div>
+    <div class="man-chuyen"></div>
+</div>
+
+<div class="san-nen"></div>
+
+<!-- MENU CHÍNH -->
+<div class="menu">
+    <div class="menu-item active" onclick="chuyen('tong')">Tổng quan</div>
+    <div class="menu-item" onclick="chuyen('nhiemvu')">Nhiệm vụ</div>
+    <div class="menu-item" onclick="chuyen('hop')">Mở thẻ</div>
+    <div class="menu-item" onclick="chuyen('doi')">Đội hình</div>
+    <div class="menu-item" onclick="chuyen('giao')">Giao hữu</div>
+</div>
+
+<!-- TRANG TỔNG QUAN - BẢNG XP 10K→1TR -->
+<div id="tong" class="trang hien">
+    <div class="khoang">
+        <div class="tieu-de">🏟️ CLB NINH BÌNH UNITED</div>
+        <div class="dong"><span>Cấp HLV:</span><span id="cap-hlv">Cấp 1 - Tập Sự</span></div>
+        <div class="dong"><span>Điểm XP:</span><span id="xp-hien">0</span> / <span id="xp-can">10.000</span></div>
+        <div class="bar"><div class="bar-fill" id="bar-xp"></div></div>
+        <div class="dong"><span>Tiền FC:</span><span class="gia" id="tien">200.000</span></div>
+        <div class="dong"><span>Tổng OVR đội:</span><span id="tong-ovr">0</span></div>
+    </div>
+</div>
+
+<!-- TRANG NHIỆM VỤ ĐA MÔN + TUẦN -->
+<div id="nhiemvu" class="trang">
+    <div class="khoang">
+        <div class="tieu-de">📋 DANH SÁCH NHIỆM VỤ</div>
+        <div class="tieu-de-nho">🔹 Hôm nay - Các môn học</div>
+        <div class="nhom-nhiemvu">
+            <div class="dong"><span>Tiếng Anh: Học 20 từ mới</span><button class="btn btn-do" onclick="lamNhiemVu('ta1')" id="btn-ta1">+1.200 XP</button></div>
+            <div class="dong"><span>Toán: Giải 10 bài tập</span><button class="btn btn-xanh" onclick="lamNhiemVu('toan')" id="btn-toan">+1.600 XP</button></div>
+            <div class="dong"><span>Văn: Tóm tắt đoạn văn</span><button class="btn btn-xanh" onclick="lamNhiemVu('van')" id="btn-van">+1.300 XP</button></div>
+            <div class="dong"><span>Lịch sử: Học sự kiện</span><button class="btn btn-xanh" onclick="lamNhiemVu('su')" id="btn-su">+1.100 XP</button></div>
+            <div class="dong dong-cuoi"><span>Địa lý: Tìm hiểu bản đồ</span><button class="btn btn-xanh" onclick="lamNhiemVu('dia')" id="btn-dia">+1.100 XP</button></div>
+        </div>
+        <div class="tieu-de-nho">🔹 Nhiệm vụ tuần (làm mới mỗi thứ 2)</div>
+        <div class="nhom-nhiemvu">
+            <div class="dong"><span>Hoàn thành 20 nhiệm vụ</span><button class="btn btn-tim" onclick="lamNhiemVu('tuan1')" id="btn-tuan1">+50.000 XP</button></div>
+            <div class="dong"><span>Đạt điểm kiểm tra tốt</span><button class="btn btn-tim" onclick="lamNhiemVu('tuan2')" id="btn-tuan2">+80.000 XP</button></div>
+            <div class="dong dong-cuoi"><span>Nỗ lực học cả tuần</span><button class="btn btn-tim" onclick="lamNhiemVu('tuan3')" id="btn-tuan3">+100.000 XP + 50.000 FC</button></div>
+        </div>
+    </div>
+</div>
+
+<!-- TRANG MỞ THẺ - TÊN + ICON MỚI -->
+<div id="hop" class="trang">
+    <div class="khoang">
+        <div class="tieu-de">🎁 CỬA HÀNG GÓI THẺ</div>
+        <div class="dong"><span>Số dư FC:</span><span class="gia" id="tien-hop">200.000</span></div>
+    </div>
+    <div class="khoang">
+        <div class="dong"><div class="ten-goi"><span class="icon-goi">🥉</span>Gói Thẻ Đồng Cơ Bản</div><button class="btn" style="background:var(--dong);color:#000;" onclick="moThe('dong')">25.000</button></div>
+        <div class="dong"><div class="ten-goi"><span class="icon-goi">🥈</span>Gói Thẻ Bạc Nâng Cao</div><button class="btn" style="background:var(--bac);color:#000;" onclick="moThe('bac')">70.000</button></div>
+        <div class="dong"><div class="ten-goi"><span class="icon-goi">🥇</span>Gói Thẻ Vàng Cao Cấp</div><button class="btn" style="background:var(--vang);color:#000;" onclick="moThe('vang')">180.000</button></div>
+        <div class="dong"><div class="ten-goi"><span class="icon-goi">🔥</span>Gói Thẻ Huyền Thoại Cam</div><button class="btn" style="background:var(--cam);color:#fff;" onclick="moThe('cam')">400.000</button></div>
+        <div class="dong dong-cuoi"><div class="ten-goi"><span class="icon-goi">💎</span>Gói Thẻ Icon Độc Quyền</div><button class="btn btn-tim" onclick="moThe('icon')">900.000</button></div>
+    </div>
+</div>
+
+<!-- TRANG ĐỘI HÌNH 4-3-3 -->
+<div id="doi" class="trang">
+    <div class="khoang">
+        <div class="tieu-de">👕 SƠ ĐỒ ĐỘI HÌNH 4-3-3</div>
+        <div class="so-do-san" id="so-do">
+            <div class="ke-doc"></div><div class="ke-ngang"></div><div class="vong-trung-tam"></div>
+            <div class="vi-tri-ct vt-tm" onclick="xemChiTiet(0)"></div>
+            <div class="vi-tri-ct vt-hv1" onclick="xemChiTiet(1)"></div>
+            <div class="vi-tri-ct vt-hv2" onclick="xemChiTiet(2)"></div>
+            <div class="vi-tri-ct vt-hv3" onclick="xemChiTiet(3)"></div>
+            <div class="vi-tri-ct vt-hv4" onclick="xemChiTiet(4)"></div>
+            <div class="vi-tri-ct vt-tv1" onclick="xemChiTiet(5)"></div>
+            <div class="vi-tri-ct vt-tv2" onclick="xemChiTiet(6)"></div>
+            <div class="vi-tri-ct vt-tv3" onclick="xemChiTiet(7)"></div>
+            <div class="vi-tri-ct vt-td1" onclick="xemChiTiet(8)"></div>
+            <div class="vi-tri-ct vt-td2" onclick="xemChiTiet(9)"></div>
+            <div class="vi-tri-ct vt-td3" onclick="xemChiTiet(10)"></div>
+        </d
